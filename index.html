@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React Framework</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+
+function ContadorReact() {
+
+    const [contador, setContador] = React.useState(0);
+
+    return (
+        <div className="react-card">
+
+            <h3>Contador React</h3>
+
+            <h1>{contador}</h1>
+
+            <button
+                className="react-btn"
+                onClick={() => setContador(contador + 1)}
+            >
+                Incrementar
+            </button>
+
+        </div>
+    );
+}
+
+function SaludoDinamico() {
+
+    const [nombre, setNombre] = React.useState("");
+
+    return (
+        <div className="react-card">
+
+            <h3>Actualización en Tiempo Real</h3>
+
+            <input
+                className="react-input"
+                placeholder="Escribe tu nombre"
+                value={nombre}
+                onChange={(e)=>setNombre(e.target.value)}
+            />
+
+            <h2>
+                Hola {nombre || "Visitante"} 👋
+            </h2>
+
+        </div>
+    );
+}
+
+function BuscadorTecnologias() {
+
+    const [busqueda, setBusqueda] = React.useState("");
+
+    const tecnologias = [
+        "React",
+        "Angular",
+        "Vue",
+        "NodeJS",
+        "Express",
+        "MongoDB",
+        "Java",
+        "Spring Boot",
+        "Python",
+        "Django"
+    ];
+
+    const resultado = tecnologias.filter(
+        t => t.toLowerCase().includes(
+            busqueda.toLowerCase()
+        )
+    );
+
+    return (
+
+        <div className="react-card">
+
+            <h3>Buscador Dinámico</h3>
+
+            <input
+                className="react-input"
+                placeholder="Buscar..."
+                value={busqueda}
+                onChange={(e)=>setBusqueda(e.target.value)}
+            />
+
+            {
+                resultado.map((item,index)=>(
+                    <div
+                        key={index}
+                        className="tech-item"
+                    >
+                        {item}
+                    </div>
+                ))
+            }
+
+        </div>
+
+    );
+}
+
+function TemaReact() {
+
+    const [oscuro, setOscuro] = React.useState(true);
+
+    React.useEffect(() => {
+
+        if (oscuro) {
+            document.body.classList.remove("light-theme");
+        } else {
+            document.body.classList.add("light-theme");
+        }
+
+    }, [oscuro]);
+
+    return (
+
+        <div className="react-card">
+
+            <h3>🌙 Tema Dinámico</h3>
+
+            <p>
+                React modifica toda la apariencia del sitio en tiempo real.
+            </p>
+
+            <button
+                className="react-btn"
+                onClick={() => setOscuro(!oscuro)}
+            >
+                {
+                    oscuro
+                    ? "☀️ Activar modo claro"
+                    : "🌙 Activar modo oscuro"
+                }
+            </button>
+
+        </div>
+
+    );
+
+}
+function QuizReact() {
+
+    const [respuesta,setRespuesta] =
+    React.useState("");
+
+    return (
+
+        <div className="react-card">
+
+            <h3>Quiz React</h3>
+
+            <p>
+                ¿Qué utiliza React para mejorar el rendimiento?
+            </p>
+
+            <button
+                className="react-btn"
+                onClick={()=>setRespuesta("incorrecto")}
+            >
+                CSS
+            </button>
+
+            <br/><br/>
+
+            <button
+                className="react-btn"
+                onClick={()=>setRespuesta("correcto")}
+            >
+                Virtual DOM
+            </button>
+
+            <br/><br/>
+
+            {
+                respuesta === "correcto" &&
+                <h2>✅ Correcto</h2>
+            }
+
+            {
+                respuesta === "incorrecto" &&
+                <h2>❌ Incorrecto</h2>
+            }
+
+        </div>
+
+    );
+}
+
+function App() {
+
+    return (
+
+        <div className="react-demo">
+
+            <div className="react-grid">
+
+                <ContadorReact />
+                <SaludoDinamico />
+                <BuscadorTecnologias />
+                <TemaReact />
+                <QuizReact />
+
+            </div>
+
+        </div>
+
+    );
+
+}
+
+const root = ReactDOM.createRoot(
+    document.getElementById("react-app")
+);
+
+root.render(<App />);
+
+</script>
+<body>
+
+<div class="background"></div>
+
+<nav>
+
+<div class="logo">
+⚛ REACT
+</div>
+
+<ul>
+<li><a href="#quees">¿Qué es?</a></li>
+<li><a href="#funciona">¿Cómo funciona?</a></li>
+<li><a href="#usos">Usos</a></li>
+<li><a href="#ejemplo">Ejemplo</a></li>
+</ul>
+
+</nav>
+
+<header class="hero">
+
+<div class="hero-content">
+
+<span class="badge">
+Biblioteca Front-End más utilizada del mundo
+</span>
+
+<h1>
+Construyendo Interfaces Modernas con React
+</h1>
+
+<p>
+React es una biblioteca de JavaScript desarrollada por Meta que permite crear aplicaciones web rápidas, escalables y dinámicas mediante componentes reutilizables.
+</p>
+
+<a href="#quees" class="btn">
+Explorar
+</a>
+
+</div>
+
+</header>
+
+<section class="stats">
+
+<div class="stat">
+<h2>2013</h2>
+<p>Lanzamiento</p>
+</div>
+
+<div class="stat">
+<h2>10M+</h2>
+<p>Desarrolladores</p>
+</div>
+
+<div class="stat">
+<h2>Meta</h2>
+<p>Creador</p>
+</div>
+
+<div class="stat">
+<h2>⚡</h2>
+<p>Virtual DOM</p>
+</div>
+
+</section>
+
+<section id="quees" class="section">
+
+<div class="text">
+<h2>¿Qué es React?</h2>
+
+<p>
+React es una biblioteca de JavaScript diseñada para desarrollar interfaces de usuario modernas. Fue creada por Meta (Facebook) con el objetivo de simplificar la construcción de aplicaciones complejas.
+</p>
+
+<p>
+Su principal característica es el uso de componentes reutilizables, permitiendo dividir una aplicación en pequeñas piezas independientes y fáciles de mantener.
+</p>
+
+</div>
+
+<div class="visual">
+⚛
+</div>
+
+</section>
+
+<section id="funciona" class="section reverse">
+
+<div class="visual">
+🧩
+</div>
+
+<div class="text">
+
+<h2>¿Cómo funciona React?</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Componentes</h3>
+<p>Dividen la aplicación en piezas reutilizables.</p>
+</div>
+
+<div class="card">
+<h3>JSX</h3>
+<p>Permite escribir HTML dentro de JavaScript.</p>
+</div>
+
+<div class="card">
+<h3>State</h3>
+<p>Gestiona datos que cambian durante la ejecución.</p>
+</div>
+
+<div class="card">
+<h3>Props</h3>
+<p>Permiten compartir información entre componentes.</p>
+</div>
+
+<div class="card">
+<h3>Virtual DOM</h3>
+<p>Actualiza únicamente lo necesario para mejorar el rendimiento.</p>
+</div>
+
+<div class="card">
+<h3>Renderizado</h3>
+<p>Refresca automáticamente la interfaz.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="timeline-section">
+
+<h2>Proceso del Virtual DOM</h2>
+
+<div class="timeline">
+
+<div>👆 Usuario realiza una acción</div>
+<div>📦 React actualiza el State</div>
+<div>🖥️ Nuevo Virtual DOM</div>
+<div>🔍 Comparación inteligente</div>
+<div>⚡ Actualización eficiente</div>
+
+</div>
+
+</section>
+
+<section id="usos">
+
+<h2>Aplicaciones Reales</h2>
+
+<div class="cards apps">
+
+<div class="card">
+<h3>📱 Redes Sociales</h3>
+<p>Actualización instantánea de publicaciones y comentarios.</p>
+</div>
+
+<div class="card">
+<h3>🛒 E-Commerce</h3>
+<p>Gestión de productos y carritos en tiempo real.</p>
+</div>
+
+<div class="card">
+<h3>🏢 Sistemas Empresariales</h3>
+<p>Paneles administrativos y gestión de datos.</p>
+</div>
+
+<div class="card">
+<h3>📺 Streaming</h3>
+<p>Interfaces rápidas y dinámicas para contenido multimedia.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Ventajas de React</h2>
+
+<div class="cards">
+
+<div class="card">✅ Reutilización de componentes</div>
+<div class="card">✅ Alto rendimiento</div>
+<div class="card">✅ Código organizado</div>
+<div class="card">✅ Gran comunidad</div>
+<div class="card">✅ Fácil mantenimiento</div>
+<div class="card">✅ Compatible con múltiples tecnologías</div>
+
+</div>
+
+</section>
+
+<section id="ejemplo">
+
+<h2>Ejemplo Práctico</h2>
+
+<div class="code-container">
+
+<div class="code">
+
+<pre>
+function Contador() {
+
+ const [cantidad, setCantidad] = React.useState(0);
+
+ return (
+   &lt;div&gt;
+      &lt;h2&gt;Contador: {cantidad}&lt;/h2&gt;
+
+      &lt;button
+      onClick={() => setCantidad(cantidad + 1)}
+      &gt;
+      Incrementar
+      &lt;/button&gt;
+   &lt;/div&gt;
+ );
+
+}
+</pre>
+
+</div>
+
+</div>
+
+<section id="react-real">
+
+    <h2>🚀 Laboratorio React Interactivo</h2>
+
+    <p>
+        Esta sección utiliza React real, Hooks, JSX y renderizado dinámico.
+        Todo lo que ocurre aquí se actualiza sin recargar la página.
+    </p>
+
+    <div id="react-app"></div>
+
+</section>
+
+</section>
+
+<section class="conclusion">
+
+<h2>Conclusión</h2>
+
+<p>
+React se ha convertido en una de las tecnologías más utilizadas para el desarrollo Front-End gracias a su velocidad, modularidad y facilidad de mantenimiento. Actualmente es utilizado por empresas líderes y forma parte del ecosistema tecnológico moderno.
+</p>
+
+</section>
+
+<footer>
+
+<h3>Framework React</h3>
+
+<p>
+Trabajo Práctico — Desarrollo de Software
+</p>
+
+</footer>
+
+
+
+
+</body>
+</html>
